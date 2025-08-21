@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kotak Aspirasi HME FTIK UNISMU</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f3f4f6;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #1e3a8a;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 600;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    }
+    .container {
+      max-width: 600px;
+      margin: 30px auto;
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #1e3a8a;
+      margin-bottom: 20px;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-top: 15px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px;
+      width: 100%;
+      background: #1e3a8a;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #0f1e52;
+    }
+    .admin-login, .admin-dashboard {
+      display: none;
+      margin-top: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    th {
+      background: #1e3a8a;
+      color: white;
+    }
+    .badge {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: white;
+    }
+    .baru { background: #dc2626; }
+    .proses { background: #facc15; color: black; }
+    .selesai { background: #16a34a; }
+  </style>
+</head>
+<body>
+
+  <header>KOTAK ASPIRASI HME FTIK UNISMU</header>
+
+  <div class="container" id="form-container">
+    <h2>Form Aspirasi</h2>
+    <form id="aspirasiForm">
+      <label for="nama">Nama</label>
+      <input type="text" id="nama" required>
+
+      <label for="nim">NIM</label>
+      <input type="text" id="nim" required>
+
+      <label for="angkatan">Angkatan</label>
+      <input type="text" id="angkatan" required>
+
+      <label for="pilihan">Pilihan</label>
+      <select id="pilihan" required>
+        <option value="">--Pilih--</option>
+        <option value="Himpunan">Himpunan</option>
+        <option value="Kampus">Kampus</option>
+      </select>
+
+      <label for="kritik">Kritik & Saran</label>
+      <textarea id="kritik" required></textarea>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+
+      <button type="submit">Kirim Aspirasi</button>
+    </form>
+  </div>
+
+  <div class="container admin-login" id="admin-login">
+    <h2>Login Admin</h2>
+    <label for="pin">Masukkan PIN Admin</label>
+    <input type="password" id="pin" placeholder="PIN Admin">
+    <button onclick="loginAdmin()">Login</button>
+  </div>
+
+  <div class="container admin-dashboard" id="admin-dashboard">
+    <h2>Dashboard Admin</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Nama</th>
+          <th>NIM</th>
+          <th>Angkatan</th>
+          <th>Pilihan</th>
+          <th>Kritik & Saran</th>
+          <th>Email</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="aspirasiList"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const form = document.getElementById("aspirasiForm");
+    const aspirasiList = document.getElementById("aspirasiList");
+    const adminLogin = document.getElementById("admin-login");
+    const adminDashboard = document.getElementById("admin-dashboard");
+    const formContainer = document.getElementById("form-container");
+
+    let dataAspirasi = [];
+
+    // Simpan data aspirasi
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const aspirasi = {
+        nama: document.getElementById("nama").value,
+        nim: document.getElementById("nim").value,
+        angkatan: document.getElementById("angkatan").value,
+        pilihan: document.getElementById("pilihan").value,
+        kritik: document.getElementById("kritik").value,
+        email: document.getElementById("email").value,
+        status: "baru"
+      };
+
+      dataAspirasi.push(aspirasi);
+      alert("Aspirasi berhasil dikirim! 🙏");
+
+      form.reset();
+    });
+
+    // Login Admin
+    function loginAdmin() {
+      const pin = document.getElementById("pin").value;
+      if(pin === "654321") {
+        adminLogin.style.display = "none";
+        adminDashboard.style.display = "block";
+        renderAspirasi();
+      } else {
+        alert("PIN salah!");
+      }
+    }
+
+    // Render data aspirasi di tabel admin
+    function renderAspirasi() {
+      aspirasiList.innerHTML = "";
+      dataAspirasi.forEach((a, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${a.nama}</td>
+          <td>${a.nim}</td>
+          <td>${a.angkatan}</td>
+          <td>${a.pilihan}</td>
+          <td>${a.kritik}</td>
+          <td>${a.email}</td>
+          <td><span class="badge ${a.status}">${a.status.toUpperCase()}</span></td>
+        `;
+        aspirasiList.appendChild(row);
+      });
+    }
+
+    // Tampilkan login admin di bawah form
+    adminLogin.style.display = "block";
+  </script>
+
+</body>
+</html>
